@@ -1,0 +1,1729 @@
+% Self-contained manuscript. Standard LaTeX packages, no external figures or .bib file.
+% The title block and the declarations appear in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The average number of pinned distances in a convex polygon},
+  pdfauthor={Pengcheng Chen}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\diff}{\mathcal D}
+\newcommand{\lift}[1]{\widehat{#1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\wt}{\,\frac{dt}{t^2}}
+\newcommand{\doiurl}[1]{\url{https://doi.org/#1}}
+\newcommand{\authorname}{Pengcheng Chen}
+\newcommand{\authorlocation}{Huangzhou, Hubei, China}
+\newcommand{\authoremail}{841683699@qq.com}
+\title{The average number of pinned distances\\in a convex polygon}
+\author{\authorname\\[3pt]
+ \small \authorlocation\\[-1pt]
+ \small \href{mailto:\authoremail}{\texttt{\authoremail}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each vertex of a convex polygon, count the distinct positive
+Euclidean distances from that vertex to the other vertices. We prove
+that the average of these counts over the vertices of a strictly
+convex \(n\)-gon is at least \(Cn-13/20\), where
+\(C=0.417005738486\ldots\). We also give a stronger finite bound.
+The proof follows the order of all vertices by distance as the
+viewpoint moves around the boundary. Each pair changes order twice.
+Counting the changes in the interiors of edges already gives a
+lower bound of \((2n-1)/5\) for the average. To go further, we count
+how often a fixed vertex lies strictly inside a class of equal
+distances. This count restricts both the ranks available to the
+vertex and its total movement towards the end of the order.
+Integrating two bounds for the distribution of these counts gives
+a coefficient greater than \(5/12\). A further gain comes from
+excluding a pattern of six successive distance classes at five
+consecutive vertices. Its exclusion uses strict convexity and
+the paraboloid lifting of the squared distance function.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad Pinned distances, convex polygons, distinct distances,
+isosceles triangles, permutations
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification}\quad 52C10
+
+\section{Introduction}\label{sec:introduction}
+
+Let \(P\) be a set of \(n\ge3\) points in the Euclidean plane, all of
+which are vertices of their convex hull. Write
+\[
+ d_p=\#\{\,|p-x|:x\in P\setminus\{p\}\,\},\qquad
+ T=\sum_{p\in P} d_p,\qquad D=\max_{p\in P}d_p .
+\]
+A distance is counted once for each vertex from which it occurs.
+Fishburn~\cite{Fishburn} conjectured that \(T\ge\binom n2\).
+This would imply the conjecture of Erd\H{o}s that
+\(D\ge\floor{n/2}\), since \(D\) is an integer. The distinction
+between the distances determined by the whole polygon and those
+seen from a single vertex appears explicitly in
+Erd\H{o}s and Fishburn~\cite{Postscript}, in the context of the
+distance problems of Erd\H{o}s~\cite{Erdos}. A regular polygon has
+\(d_p=\floor{n/2}\) at every vertex and attains the conjectured
+sum for odd \(n\).
+
+Our main result is a lower bound for the sum, with an explicit
+error term. All logarithms are natural. Put
+\begin{equation}\label{eq:constants}
+ c=\frac{37}{96}+\frac{\log(9/2)}{48},\qquad
+ \delta=1-2\log(3/2),\qquad C=c+\frac{\delta}{744}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Every set of \(n\ge3\) points in strictly convex position satisfies
+\begin{equation}\label{eq:main}
+ \frac{T}{n}\ \ge\
+ \max\left\{
+   \frac{2n^2-\floor{(2n+4)/3}}{5n},\
+   Cn-\frac{1913}{2976}-\frac{5}{48n}
+ \right\}
+ \ \ge\ Cn-\frac{13}{20}.
+\end{equation}
+In particular, \(C>417/1000\), and \(T/n>417n/1000\) for
+\(n\ge112018\).
+\end{theorem}
+
+If \(B(n)\) denotes the maximum in~\eqref{eq:main}, integrality
+gives \(T\ge\ceil{nB(n)}\) and \(D\ge\ceil{B(n)}\). The first term in the maximum gives a useful
+bound for small polygons. Neither conjecture stated above follows from
+Theorem~\ref{thm:main}.
+
+\subsection{Earlier bounds and the role of the order}
+
+The work of Moser~\cite{Moser} gives \(D\ge\ceil{n/3}\).
+Dumitrescu~\cite{Dumitrescu} proved
+\(D\ge\ceil{(13n-6)/36}\). Nivasch, Pach, Pinchasi and
+Zerbib~\cite{NPPZ} raised the leading coefficient to
+\(13/36+\varepsilon\) with \(\varepsilon\) about \(1/23000\).
+These last two results use estimates for the number of isosceles
+triangles with a distinguished apex.
+
+There is a specific limitation to this approach. Let \(Z\) count
+pairs of vertices equidistant from a third vertex, summed over all
+choices of the third vertex. A class of \(m\) equal positive
+distances contributes \(\binom m2\ge 2m-3\), giving
+\begin{equation}\label{eq:basic-Z}
+                 3T\ge 2n(n-1)-Z .
+\end{equation}
+As observed by Nivasch et al.~\cite{NPPZ}, placing \(n-1\)
+equally spaced points on a quarter circle and adding its centre
+gives \(Z\ge 3n^2/4-O(n)\). Indeed, the centre alone contributes
+\(\binom{n-1}{2}\), and equally spaced pairs on opposite sides
+of each arc point contribute another \(n^2/4-O(n)\) in total.
+Thus a uniform upper bound on \(Z\) inserted
+in~\eqref{eq:basic-Z} can give a leading coefficient of at most
+\(5/12\) for \(T/n\). By keeping the order of
+the viewpoints, we obtain \(c=0.4167516124\ldots\) even before
+using the six-class lemma.
+
+For comparison, two recent preprints of P.~Wu and Q.~Peng treat
+sets with additional structure. They report a sum of at least
+\(n^2/2\) for rational planar points with no three collinear
+(\href{https://hexagonmath.org/2612.00264v1}{\emph{Average pinned distances
+in the rational plane}}, 2026), and a pin with \(n-o(n)\)
+distances for points on a fixed noncircular strictly convex
+real-analytic oval
+(\href{https://hexagonmath.org/2612.00258v1}{\emph{Pinned distances on
+convex analytic ovals}}, 2026). Theorem~\ref{thm:main} is uniform
+over all convex polygons with real coordinates.
+%
+\subsection{Outline of the proof}
+
+At every vertex we order the points by increasing distance.
+Ties are broken in two ways, one for the incoming edge and one
+for the outgoing edge. Moving around the polygon reverses each
+pair twice. Some reversals occur at vertices and account for \(Z\).
+The rest occur along open edges. A lower bound on the latter
+already gives \(5T\ge 2n^2-n\) in Section~\ref{sec:orders}.
+
+The main statistic of the proof is attached to a \emph{target}
+\(x\in P\). Let \(m_x\) count the viewpoints at which \(x\) has
+an equally distant neighbour on each side in the order. At any
+such viewpoint its rank lies between \(m_x+1\) and \(n-m_x\).
+Moreover, each of these \(m_x\) occurrences cancels at least one
+forward and one backward change of order. Sections~\ref{sec:middle}
+and~\ref{sec:capacity} combine these two facts by integrating a
+single distribution function. We retain the nonnegative errors
+in this calculation.
+
+The remaining question is whether the errors can all be small.
+Small errors would force many consecutive classes of size three,
+with too few changes of order to separate them in arbitrary ways.
+Section~\ref{sec:sort} makes this precise by sorting one row into
+the next. Sections~\ref{sec:sync} and~\ref{sec:count} then count
+the positions that disrupt the resulting pattern in five
+consecutive rows. The count uses a geometric lemma about six
+classes, stated in Section~\ref{sec:sync} and proved separately
+in Section~\ref{sec:geometry}. The proof of the lemma involves
+only eighteen target points, even at the ends of the pattern.
+Section~\ref{sec:finish} completes the numerical estimates.
+
+\section{Orders along the boundary}\label{sec:orders}
+
+\subsection{Two orders at each vertex}
+
+Orient the boundary counterclockwise. A \emph{row} is the list
+of targets \(x\in P\) viewed from one vertex \(p\).
+Number the distinct positive distances at \(p\) from \(1\)
+to \(d_p\) in increasing order, and write \(r_p(x)\) for the
+number of the distance \(|p-x|\). Set \(r_p(p)=0\).
+A \emph{class} consists of all targets with a given positive
+distance. The self-entry \(p\) is included in the order, in
+position \(1\), and excluded from all sums over classes.
+
+For three successive vertices \(o,p,q\), use the lexicographic
+orders
+\[
+       p^-:\ (r_p(x),r_o(x)),\qquad
+       p^+:\ (r_p(x),r_q(x)).
+\]
+Call these the incoming and outgoing orders at \(p\).
+A \emph{rank} is a position in one of these lists, between \(1\)
+and \(n\). Even without ties, the rank of a target other than \(p\)
+is its class number plus one because of the self-entry.
+
+For any two distinct targets \(x,y\), the perpendicular bisector
+of \(xy\) cuts the interior of the polygon, since \(x\) and \(y\)
+are on opposite sides. It meets each open boundary arc between
+\(x\) and \(y\) exactly once and contains no boundary edge.
+In particular, no pair is tied at both endpoints of an edge, so
+the lexicographic orders are strict. Along each edge the
+difference of the squared distances to \(x\) and \(y\) is affine.
+If the bisector passes through a vertex, its two neighbours are
+on opposite sides. Consequently the transition \(p^-\to p^+\)
+reverses each class. Within a class the outgoing order agrees
+with the counterclockwise order starting at \(p\). Indeed, the
+rays to the other vertices turn through an angle less than
+\(\pi\), starting at \(pq\), and on a circle about \(p\) the
+distance to \(q\) increases strictly with this angle.
+
+For the edge \(e=pq\), the transition \(p^+\to q^-\) inverts
+exactly the pairs strictly ordered in opposite ways by the two
+distances. Denote its inversion count by \(c_e\). Each pair of
+targets is inverted exactly twice on a complete circuit, once
+in each direction. Thus
+\begin{equation}\label{eq:events}
+       Z+\sum_e c_e=n(n-1),\qquad
+       Z=\sum_{\text{classes}}\binom m2 ,
+\end{equation}
+where \(m\) always denotes the size of the class being summed.
+
+\subsection{The edge contribution}
+
+Define the excesses
+\begin{equation}\label{eq:excess}
+ E_e=c_e-n+d_p+d_q,\qquad E=\sum_e E_e,\qquad
+ W=\sum_{\text{classes}}\frac{(m-2)(m-3)}{2}.
+\end{equation}
+Each summand of \(W\) is nonnegative, including the value \(1\)
+at \(m=1\).
+
+\begin{proposition}\label{prop:conservation}
+For each edge \(e\), \(E_e\ge0\), and
+\begin{equation}\label{eq:conservation}
+                       5T=2n^2-n+W+E .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Omit the endpoints \(p,q\) and group the \(n-2\) remaining
+targets by \(r_p(x)+r_q(x)\). The pairs of class numbers are
+distinct, so within each group all pairs are inverted. There
+are at most \(d_p+d_q-1\) groups. Counting at least \(b-1\)
+inversions for each nonempty group of size \(b\), and adding
+the inversion of \(p,q\) themselves, gives
+\[
+        c_e\ge (n-2)-(d_p+d_q-1)+1=n-d_p-d_q.
+\]
+Since \(\binom m2=2m-3+(m-2)(m-3)/2\), we have
+\(Z=2n(n-1)-3T+W\). Also \(\sum_e c_e=n^2-2T+E\).
+Substitution in~\eqref{eq:events} proves the identity.
+\end{proof}
+
+\begin{corollary}\label{cor:integer}
+For all \(n\ge3\),
+\begin{equation}\label{eq:integer}
+   5T\ge2n^2-\floor{(2n+4)/3}\ge2n^2-n .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For \(n=3\) this follows from Proposition~\ref{prop:conservation}.
+Suppose \(n\ge4\) and call an edge with \(E_e=0\) a zero edge.
+For such an edge \(pq\), equality holds at every step of the
+inversion count. In particular, no inversion involves exactly
+one endpoint. The endpoints must therefore be nearest neighbours
+of each other, with ties allowed. For example, a target closer
+to \(p\) than \(q\) would be inverted with \(q\). The group
+with class sum \(2\) is nonempty, so there is a point nearest
+to both endpoints. It completes an equilateral triangle on
+\(pq\), uniquely determined by the side containing the polygon.
+
+Keep the distinct triangles so obtained. Each of their segments
+is a nearest-neighbour segment directed from at least one of
+its endpoints. Two such segments \(AB,CD\), directed from
+\(A,C\), cannot cross in their interiors. Otherwise
+\[
+             |AD|+|CB|<|AB|+|CD|\le |AD|+|CB|.
+\]
+The strict inequality follows by joining through the crossing
+point. The segments therefore extend to a triangulation.
+Every retained triangle is a face, since no other point of \(P\)
+can lie in it or on its sides.
+
+Let \(a\) be the number of these faces and \(b\) the number
+that account for two zero edges. No face accounts for three.
+A vertex belongs to at most two retained faces, since the
+interior angle is less than \(\pi\). At the common vertex of
+two zero edges of the same face the polygon angle is exactly
+\(\pi/3\), so only one retained face meets it. There are \(b\)
+distinct such vertices. Their exterior angles are \(2\pi/3\)
+each, and all other exterior angles are positive, whence
+\(b\le2\). If \(z_0\) is the number of zero edges, then
+\[
+       3a\le 2n-b,\qquad z_0=a+b,\qquad
+       3z_0\le2n+2b\le2n+4 .
+\]
+All other edges have excess at least one, so
+\(E\ge n-z_0\). Now apply~\eqref{eq:conservation}.
+\end{proof}
+%
+\section{The ranks of targets inside a class}\label{sec:middle}
+
+Call a target \emph{internal} at \(p\) if it lies strictly between
+the first and last members of its class. Reversal preserves this
+property. Let \(m_x\) be the number of rows in which the target
+\(x\) is internal, and let \(U\) be the total number of singleton
+classes. Counting internal positions in two ways yields
+\begin{equation}\label{eq:middle-total}
+ M:=\sum_{x\in P}m_x=\sum_{\text{classes}}(m-2)_+
+                 =n(n-1)-2T+U ,
+\end{equation}
+where \(y_+=\max\{y,0\}\).
+
+\subsection{A rank restriction}
+
+\begin{lemma}\label{lem:rank}
+If \(x\) is internal at \(p\), then its rank \(j\) in either
+order at \(p\) satisfies
+\begin{equation}\label{eq:rank}
+                         m_x+1\le j\le n-m_x .
+\end{equation}
+In particular \(m_x\le(n-1)/2\) for every \(x\).
+\end{lemma}
+
+\begin{proof}
+Starting at \(x\), list the vertices where it is internal as
+\(p_1,\ldots,p_{m_x}\) in counterclockwise order. For each \(p_i\)
+choose two members \(a_i,b_i\) of the class of \(x\) such that
+the cyclic order is \(x,a_i,p_i,b_i\). This is possible by the
+description of the outgoing order. Write
+\(\alpha_i=\angle a_ixp_i\) and \(\beta_i=\angle p_ixb_i\).
+The isosceles triangles at \(p_i\) give
+\[
+ \pi>\angle a_ip_ib_i=(\pi-2\alpha_i)+(\pi-2\beta_i),
+ \qquad \angle a_ixb_i>\pi/2.
+\]
+Measure angles at \(x\) from its outgoing edge. They range over
+an interval of length less than \(\pi\). All the rays \(xa_i\)
+make angles less than \(\pi/2\), and all the rays \(xb_i\)
+make angles greater than \(\pi/2\). The two sets of partners
+are thus disjoint. A fixed \(a\) can serve as \(a_i\) only at
+the unique point of the arc from \(a\) to \(x\) equidistant
+from them. The opposite arc argument applies to \(b_i\).
+Hence all \(2m_x\) partners are distinct.
+
+We claim that for \(i<j\)
+\begin{equation}\label{eq:partners}
+                 |p_i-a_j|<|p_i-x|<|p_i-b_j|.
+\end{equation}
+On the arc from \(x\) to \(b_j\) the bisector of \(xb_j\) is
+met at \(p_j\), after \(p_i\), proving the right inequality.
+If \(a_j\) precedes \(p_i\), use the arc from \(a_j\) to \(x\)
+for the left inequality. If \(a_j=p_i\), that inequality
+is immediate.
+
+It remains to consider the order \(x,p_i,a_j,p_j\).
+Put \(\theta=\angle p_i x a_j\).
+Since \(xa_i\) and \(xa_j\) both lie in the first right angle,
+\(\alpha_i+\theta<\pi/2\). If \(|p_i-a_j|\ge|p_i-x|\),
+then \(\angle p_i a_jx\le\theta\). The interior angle at \(p_i\)
+of the convex quadrilateral \(x,a_i,p_i,a_j\) would satisfy
+\[
+ \angle a_i p_i a_j
+    =(\pi-2\alpha_i)+(\pi-\theta-\angle p_i a_jx)
+    \ge 2\pi-2(\alpha_i+\theta)>\pi ,
+\]
+a contradiction. This proves~\eqref{eq:partners}.
+Reading the boundary in reverse interchanges the roles of the
+two partners for \(i>j\).
+
+In row \(p_i\), each other row in the list therefore supplies
+a distinct strictly closer target and a distinct strictly
+farther one. The class itself has a member on each side of
+\(x\). This gives at least \(m_x\) targets on each side of
+\(x\) in either order.
+\end{proof}
+
+\begin{remark}
+The self-entry may already be one of the strictly closer
+targets. For instance, consider the pentagon with vertices
+\[
+ (0,\sqrt3/2),\quad (-11/10,4/5),\quad (-1/2,0),\quad
+ (1/2,0),\quad (11/10,4/5)
+\]
+in this order. At each endpoint of the horizontal side, the
+top vertex lies in the middle of a class of size three at
+distance one. It has \(m_x=2\) and rank \(3\), with equality
+at both ends of~\eqref{eq:rank}.
+\end{remark}
+
+\subsection{Outflow at the last cuts}
+
+A \emph{cut} \(j\) lies between positions \(j\) and \(j+1\).
+For a transition from one order to the next, the \emph{outflow}
+there counts the targets that leave the first \(j\) positions.
+We compare the two lists directly. A target moving from
+position \(i\) to position \(j\) contributes \((j-i)_+\)
+to the sum of the outflows over all cuts.
+
+\begin{lemma}\label{lem:tail}
+For real \(0\le k\le n-1\),
+\begin{equation}\label{eq:tail}
+         G(k):=\sum_{x\in P}(k-m_x)_+-\frac{nk-U}{2}\ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First let \(1\le k\le n-1\) be integral. In a single transition,
+suppose \(x\) moves behind \(b\) targets and ahead of \(a\)
+others. Its positive change of rank is \(b-\min(a,b)\).
+Over a circuit the sum of the \(b\)'s is \(n-1\).
+Whenever \(x\) is internal, reversal at that vertex gives
+\(\min(a,b)\ge1\). The positive changes therefore total at
+most \(n-1-m_x\).
+
+Consider the last \(k\) cuts, numbered \(n-k,\ldots,n-1\).
+If \(x\) ever reaches the last \(k\) positions, it must first
+cross cuts \(1,\ldots,n-k-1\) in the direction of increasing
+rank, starting at rank \(1\) in its own row. It can contribute
+at most \(k-m_x\) to the last \(k\) cuts. A target never reaching
+the last \(k\) positions contributes zero. This gives the upper
+bound \(\sum_x(k-m_x)_+\) for the outflow at these cuts.
+
+For a lower bound, count only class reversals. At a cut after
+the \(i\)-th member of a class of size \(m\), the outflow is
+\(\min(i,m-i)\). A whole class of size \(m\ge2\) in the last
+\(k\) positions therefore contributes
+\(\floor{m^2/4}\ge m/2\). If only the final \(l<m\) members
+of a class are in these positions, there are \(l\) internal
+cuts to count, including cut \(n-k\). Each contributes at
+least one. Discarding at most \(U\) singleton positions gives
+the lower bound \((nk-U)/2\). This proves~\eqref{eq:tail}
+at the integers, including \(k=0\) since \(G(0)=U/2\).
+The function is linear between consecutive integers.
+\end{proof}
+
+\subsection{A distribution identity}
+
+For the rest of the argument set
+\begin{equation}\label{eq:norm}
+ \tau=\frac{T}{n^2},\quad u=\frac{U}{n^2},\quad
+ r=\frac{W+E}{n^2}=5\tau-2+\frac1n,\quad
+ \mu=\frac{M}{n^2}=1-\frac1n-2\tau+u .
+\end{equation}
+Use the weighted cumulative distribution
+\[
+          F(t)=\frac{1}{n^2}\sum_{x:\,m_x\le nt}m_x ,
+          \qquad g=\frac{6G(n/6)}{n^2}\ge0 .
+\]
+For \(a=m_x/n\in[0,1/2]\) one has
+\[
+ \int_{1/6}^{1/2}a\ind_{\{a\le t\}}\wt
+        =\min(6a,1)-2a=1-(1-6a)_+-2a .
+\]
+Averaging this identity over \(x\), and using the definition
+of \(G\), gives
+\begin{equation}\label{eq:distribution}
+          1=\frac12-3u+g+2\mu+\int_{1/6}^{1/2}F(t)\wt .
+\end{equation}
+The integral is a finite sum over intervals on which \(F\)
+is constant. Together with the tail term, the weight \(t^{-2}\)
+recovers the contribution of one per target before averaging,
+including targets with \(m_x=0\). The
+choice \(k=n/6\) in the tail estimate splits this weight into
+\(3\) on \([1/6,1/3]\) and \(1\) on \([1/3,1/2]\).
+These weights will let us compare an edge estimate for initial
+segments with a count of positions in the middle of the orders.
+%
+\section{Two bounds for the distribution}\label{sec:capacity}
+
+Assume \(n\ge6\) until the final small cases. Put
+\(J=\floor{n/3}\). We shall use cuts near the beginning of the
+orders to bound \(F(t)\) from below for \(t\le1/3\). For
+\(t\ge1/3\) we bound \(\mu-F(t)\) from above by counting
+available positions near the middle.
+
+At an internal cut of a class, call the amount by which its
+outflow under reversal exceeds one its \emph{surplus}. Thus
+the surplus at local cut \(i\) is \(\min(i,m-i)-1\).
+It is zero at class boundaries. Let \(w_L\) be the sum of
+surpluses at cuts \(1,\ldots,J\) over all rows, and \(w_R\)
+the sum at the remaining cuts. Write \(v=w_R/n^2\).
+For \(m\ge2\) the total surplus of a class is
+\[
+    \floor{m^2/4}-(m-1)=\floor{(m-2)^2/4}
+                    \le \frac{(m-2)(m-3)}2 .
+\]
+Singletons contribute one each to \(W\) and have no internal cuts.
+In particular,
+\begin{equation}\label{eq:surplus}
+           E+w_L\le W+E-U-w_R=n^2(r-u-v).
+\end{equation}
+
+\subsection{The first ranks and an edge inequality}
+
+Fix \(1\le h\le J\) and put \(K=h+1\). In row \(p\) let
+\(a_p\) be the number of positive classes represented in the
+first \(K\) positions. The value is independent of the choice
+of incoming or outgoing order. On the edge \(e=pq\) denote by
+\(D_{e,j}\) the outflow at cut \(j\) from \(p^+\) to \(q^-\).
+Define
+\begin{equation}\label{eq:edge-error}
+ X_{e,h}=h+2-a_p-a_q+E_e-\sum_{j=1}^h D_{e,j},
+ \qquad X_h=\sum_e X_{e,h}.
+\end{equation}
+
+\begin{lemma}\label{lem:sort}
+One has \(X_{e,h}\ge0\). More precisely, there is a sorting
+of \(p^+\) into \(q^-\) by adjacent inverted pairs with the
+following three stages.
+\begin{enumerate}
+\item Bring the first \(K\) targets of the final order to their
+positions, in order, moving each to the left. Let \(z_1\) be
+the number of exchanges at cuts \(j>K\).
+\item Sort the targets \(S\) that are outside the first \(K\)
+positions in both lists, keeping them in their current block.
+Let \(c_S\) be the number of inversions within \(S\).
+\item Complete the sorting, using \(z_3\) exchanges.
+\end{enumerate}
+If
+\[
+        E_S=c_S-|S|+d_p+d_q-a_p-a_q+1 ,
+\]
+then \(E_S\ge0\) and
+\begin{equation}\label{eq:edge-bill}
+                      z_1+E_S+z_3\le X_{e,h}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After stage 1 the remaining targets consist of the block \(B\)
+of targets displaced from the original first \(K\), followed by
+\(S\). Both blocks retain their original relative order.
+In particular,
+\[
+          |B|=D_{e,K},\qquad |S|=n-K-D_{e,K}.
+\]
+Stage 2 is thus possible. In stage 3 every exchange involves
+at least one member of \(B\), since \(S\) is already ordered.
+
+For targets in \(S\), the sums \(r_p(x)+r_q(x)\) lie between
+\(a_p+a_q\) and \(d_p+d_q\), inclusively. Equality at the lower
+end is allowed since the first \(K\) positions can end inside
+a class. Partition \(S\) into levels of equal sum. If \(f\)
+counts inversions between different levels, then
+\begin{equation}\label{eq:level}
+ E_S=f+\sum_{\text{nonempty levels}}\binom{b-1}{2}
+          +\#\{\text{empty levels in the indicated range}\},
+\end{equation}
+where \(b\) is the level size. Indeed, each nonempty level
+contributes \(\binom b2=(b-1)+\binom{b-1}2\) inversions.
+This identity also holds for \(S=\varnothing\).
+
+Let \(s_1\) be the number of exchanges at cuts \(j\le K\)
+in stage 1. At that point the first \(j\) targets already form
+the final set for each \(j\le K\). Hence
+\(s_1\ge\sum_{j=1}^K D_{e,j}\). All exchanges remove exactly
+one inversion, so \(c_e=s_1+z_1+c_S+z_3\). Using the value
+of \(|S|\) above gives the exact identity
+\[
+ X_{e,h}=\left(s_1-\sum_{j=1}^{K}D_{e,j}\right)
+                 +z_1+E_S+z_3 .
+\]
+In particular the outflow at cut \(K\) cancels.
+\end{proof}
+
+For \(1/6\le t\le1/3\) put \(h=\floor{nt}\) and define
+\begin{equation}\label{eq:low-def}
+ \Lambda(t)=F(t)-\frac13\left(\frac{h-4}{n}-2(r-u-v)\right),
+ \qquad L=\int_{1/6}^{1/3}\Lambda(t)\wt .
+\end{equation}
+
+\begin{lemma}\label{lem:low}
+For \(1/6\le t\le1/3\), \(3n^2\Lambda(t)\ge2X_h\).
+In particular, one can fix a single \(h\) in this range of
+integer parts such that
+\begin{equation}\label{eq:choose-h}
+                          2X_h\le n^2 L .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every \(j\le h\), each target \(x\) leaves the first
+\(j\) positions at least once on a circuit. To see this, divide the interior angle
+at \(x\) into three equal sectors, assigning each boundary ray
+to just one sector. Each sector has angle less than \(\pi/3\).
+Take a sector containing at least \(\ceil{(n-1)/3}\ge h\)
+other points, and a farthest point \(p\) from \(x\) in that
+sector. All its points, including \(p\), are closer to \(p\)
+than \(x\) is, by the cosine rule. Thus the rank of \(x\) in
+row \(p\) exceeds \(h\), whereas its rank in row \(x\) is \(1\).
+
+Write \(A=\sum_p a_p\). In row \(p\) exactly \(h-a_p\) of the
+first \(h\) cuts are internal to classes. The total outflow at
+these cuts from vertex reversals is at most \(nh-A+w_L\).
+Adding the edge outflow from~\eqref{eq:edge-error} gives
+\[
+ nh\le nh-A+w_L+n(h+2)-2A+E-X_h,
+ \qquad 3A\le n(h+2)+E+w_L-X_h .
+\]
+In the first \(K\) positions of each outgoing order, discard
+the self-entry and the two ends of each class as it appears
+in the prefix, discarding a singleton just once. Each survivor
+is internal in its original class and has rank at most \(h\).
+By Lemma~\ref{lem:rank} its target has \(m_x\le h-1\). Hence
+\[
+ n^2 F(t)\ge nh-2A
+       \ge \frac{n(h-4)-2(E+w_L)+2X_h}{3}.
+\]
+Now use~\eqref{eq:surplus}. Finally
+\(\int_{1/6}^{1/3}t^{-2}\,dt=3\), so choosing \(h\) to
+minimize \(X_h\) on the subintervals of positive length proves
+\eqref{eq:choose-h}.
+\end{proof}
+%
+\subsection{The central ranks}
+
+For \(1/3\le t\le1/2\) write \(\ell=\floor{nt}\) and set
+\begin{equation}\label{eq:high-def}
+ \Gamma(t)=F(t)-\mu+\frac{1-2\ell/n+2v}{3},
+ \qquad H=\int_{1/3}^{1/2}\Gamma(t)\wt .
+\end{equation}
+We will study the interval of integer positions
+\begin{equation}\label{eq:interval}
+ \I_t=[\ell+1,n-\ell]\cap[J+3,n],\qquad
+                 |\I_t|\ge n(1-2t)-2 .
+\end{equation}
+Since \(\ell\ge J\), the intersection removes at most two
+positions. The lower endpoint ensures that the first \(K\)
+positions used in the sorting argument are sufficiently far
+to the left, even when \(h=J\).
+Let \(C_t\) be the total number of positions in \(\I_t\), over
+all rows, that belong to classes of size one or two. Sizes
+always refer to the original classes, before intersection.
+
+\begin{lemma}\label{lem:high}
+For \(1/3\le t\le1/2\),
+\begin{equation}\label{eq:high}
+                            C_t\le 3n^2\Gamma(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the outgoing orders select the internal occurrences of all
+targets with \(m_x>nt\). There are \(M-n^2F(t)\) selected
+positions. By~\eqref{eq:rank} all lie in
+\([\ell+2,n-\ell-1]\). In a class with \(s>0\) selected
+positions, reserve also the position just before the first
+and the one just after the last. This reserves \(s+2\)
+positions in \([\ell+1,n-\ell]\), all in that class.
+No class of size one or two is used.
+
+Immediately after each selected position except the last one
+in its class there is a cut with at least two class members on
+each side. These \(s-1\) cuts are distinct, all have index
+greater than \(J\), and each contributes at least one to \(w_R\).
+This argument allows gaps between selected positions. Summing
+\(3s=(s+2)+2(s-1)\) gives
+\[
+    3(M-n^2F(t))\le n(n-2\ell)-C_t+2w_R ,
+\]
+as required.
+\end{proof}
+
+\subsection{Keeping the rounding terms}
+
+Write \(\{y\}=y-\floor y\) and put
+\begin{equation}\label{eq:rounding}
+ I_n=\int_{1/6}^{1/3}(1-\{nt\})\wt
+                +2\int_{1/3}^{1/2}(1-\{nt\})\wt .
+\end{equation}
+
+\begin{proposition}\label{prop:identity}
+For \(n\ge6\) we have
+\begin{equation}\label{eq:identity}
+ 16\left(\tau-c+\frac{2}{3n}\right)
+          =2u+\frac43v+L+H+g+\frac{I_n}{3n}.
+\end{equation}
+Each term on the right is nonnegative.
+\end{proposition}
+
+\begin{proof}
+Substituting~\eqref{eq:low-def} and~\eqref{eq:high-def},
+and using the respective integration weights \(3\) and \(1\),
+gives
+\begin{align*}
+ \int_{1/6}^{1/2}F(t)\wt
+   ={}& L+H+\frac{\log 2}{3}-2(r-u-v)-\frac5n\\
+      &+\mu-\frac{1+2v+2/n}{3}
+           +\frac23\log(3/2)+\frac{I_n}{3n}.
+\end{align*}
+In particular, the correction \(1-\{nt\}\) comes from writing
+\(\floor{nt}=nt-1+(1-\{nt\})\) on both intervals.
+Insert the display in~\eqref{eq:distribution} and eliminate
+\(r,\mu\) by~\eqref{eq:norm}. This gives~\eqref{eq:identity}.
+The signs follow from Lemmas~\ref{lem:tail}, \ref{lem:low}
+and~\ref{lem:high} and the definitions.
+\end{proof}
+
+In particular \(T/n\ge cn-2/3\) already follows. The strict
+inequality \(c>5/12\) is equivalent to \(\log(9/2)>3/2\).
+For example, keeping the first two terms in the expansion
+of \(\log((1+x)/(1-x))\) at \(x=1/3\) and \(x=1/5\)
+gives
+\[
+ \log 2+2\log(3/2)>
+  2(1/3+1/81)+4(1/5+1/375)>3/2 .
+\]
+The remaining gain will follow from a pointwise bound on the
+width \(1-2t\) of the central interval. For every
+\(1/3\le t\le1/2\), we will prove
+\begin{equation}\label{eq:goal}
+  1-2t\le \frac{93}{2}\Gamma(t)+\frac{169}{2}u
+                  +62v+46L+\frac{21}{n}.
+\end{equation}
+The key is to count how much of \(\I_t\) can consist of
+undisturbed triples. We fix \(h\) satisfying~\eqref{eq:choose-h}
+for all that follows.
+%
+\section{Where an edge can disturb the order}\label{sec:sort}
+
+We mark intervals of \emph{positions}, keeping track of the
+cost of each interval separately even when intervals overlap.
+The cost used below is its length plus \(19\). The reason for
+this constant will be the estimate for one interval free of
+edge marks in Lemma~\ref{lem:pure}.
+
+\subsection{Marks from the three stages}
+
+On each edge apply the sorting in Lemma~\ref{lem:sort}. For
+each of the \(z_1\) exchanges and each exchange in stage 3,
+mark its pair of positions. Exchanges at cuts \(j\le K\) in
+stage 1 cannot touch \(\I_t\), since every position there is
+at least \(J+3\ge K+2\).
+
+For stage 2 form the inversion graph on \(S\), joining targets
+inverted relative to the final order. Each connected component
+occupies an interval of positions at the beginning of stage 2.
+Indeed, a target lying between the endpoints of an inversion
+must be inverted with at least one endpoint. Applying this
+observation along a path proves the interval assertion. No
+exchange between components is needed or made. A two-vertex
+component consequently makes a single adjacent exchange.
+For each component of at least three vertices mark its entire
+initial interval. These marks and those from stages 1 and 3
+are called \emph{edge marks}.
+
+\begin{lemma}\label{lem:edge-marks}
+On edge \(e\), the sum of length plus \(19\) over the edge
+marks is at most \(23X_{e,h}\).
+\end{lemma}
+
+\begin{proof}
+Every level in~\eqref{eq:level} induces a clique, so it lies in
+a single component. Consider a component of \(q\ge3\) targets
+in \(p\) levels. Within it let \(f\) count edges between levels
+and let
+\[
+             b=f+\sum_{\text{levels}}\binom{l-1}{2},
+\]
+where \(l\) denotes a level size. Contracting the levels leaves
+a connected graph, whence \(f\ge p-1\). If \(p=1\), then
+\(b=\binom{q-1}{2}\ge1\) and \(q\le3b\). If \(p\ge2\),
+then \(b\ge f\ge1\) and \(p\le2f\). Summing the inequality
+\(l\le2+\binom{l-1}{2}\) gives
+\[
+                 q\le 2p+b-f\le3f+b\le4b.
+\]
+Thus \(q+19\le23b\). The sum of \(b\) over these components
+is at most \(E_S\) by~\eqref{eq:level}. The other two stages
+cost \(21(z_1+z_3)\), and~\eqref{eq:edge-bill} completes the proof.
+\end{proof}
+
+\subsection{Which targets stay near their positions}
+
+\begin{lemma}\label{lem:protected}
+Suppose \(j\ge K+2\) is outside all edge marks on \(e\).
+Stage 1 leaves the entire suffix starting at \(j\) unchanged
+and this suffix lies in \(S\). Stage 3 does not touch the suffix.
+If also \(j-1\ge K+2\) and \(j-1\) is unmarked, the target
+at \(j\) moves by at most one position across the edge.
+\end{lemma}
+
+\begin{proof}
+Any target taken from position \(j\) or farther right into the
+first \(K\) positions must pass through \(j\) in stage 1.
+All such exchanges at \(j\) would have been marked. Thus
+stage 1 leaves the suffix in place. All members of \(B\) are
+then strictly to its left, and stage 2 leaves \(B\) alone.
+The first exchange in stage 3 touching the suffix would have
+to touch \(j\), since every such exchange involves \(B\).
+This too would be marked.
+
+At the beginning of stage 2 the target at \(j\) belongs to a
+component of size at most two, so it moves by at most one.
+If it moves left, apply the suffix assertion at \(j-1\) to
+protect its new position in stage 3.
+\end{proof}
+
+The left neighbour in this lemma matters. A target just to the
+right of a marked interval might move one place to the left in
+stage 2 and then move again in stage 3. Accordingly we will
+discard the first position of a clean interval when choosing
+centres. On the right we can use the last position itself.
+
+\section{Aligned triples in five rows}\label{sec:sync}
+
+Here is the geometric obstruction used in the count. Its proof
+is independent of the sorting and is given in
+Section~\ref{sec:geometry}.
+
+\begin{lemma}[Six classes]\label{lem:six}
+Let \(p_0,\ldots,p_4\) be five consecutive vertices in
+counterclockwise order, and write \(r_i=i-2\). There do not
+exist eighteen distinct targets
+\[
+             X_k,\ Y_k^+,\ Y_k^-\in P,\qquad 1\le k\le6 ,
+\]
+with the following properties. The six squared distances
+\(g_i(k)=|p_i-X_k|^2\) are positive and strictly increasing in
+\(k\) for every \(i\), and
+\begin{equation}\label{eq:six}
+     |p_i-Y_k^\pm|^2=g_i(k\pm r_i)
+                \qquad (1\le k\pm r_i\le6).
+\end{equation}
+\end{lemma}
+
+The signs in~\eqref{eq:six} are read separately. In row \(2\),
+each of the six triples consists of equidistant targets. As
+the row index increases, a plus target advances by one class
+and a minus target retreats by one. A target is required to
+satisfy the corresponding equation only while its index is
+in range. For instance, in row \(0\) the only side target
+specified at class \(1\) is \(Y_3^+\). This feature of the
+lemma will allow a class of size two at an end.
+
+\subsection{Alignment}
+
+Fix \(t\in[1/3,1/2]\) and a group of five consecutive rows,
+labelled \(0,\ldots,4\). Use the four intervening edges.
+Intersect the edge marks with \(\I_t\). In each row also mark
+the intersection with \(\I_t\) of each class whose original
+size differs from three. These are the \emph{row marks}.
+Discard all empty intersections. A position is \emph{clean}
+if it is covered by none of the marks of the group. A clean
+interval thus consists of positions in original triples in
+all five rows. We say the triples are \emph{aligned} there if
+at each position the five triples containing it have the same
+starting position, which may lie outside the interval.
+
+\begin{lemma}\label{lem:alignment}
+The triples are aligned throughout a clean interval in either
+of the following situations.
+\begin{enumerate}
+\item The interval has at least six positions.
+\item The interval contains two consecutive positions such
+that these two and the three positions on each side are in
+\(\I_t\), are free of edge marks, and belong to classes of
+size at least two in all five rows.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In each row the offset \(0,1,2\) of a position within its triple
+increases by one modulo three at each step along the clean
+interval. Thus two consecutive rows agree on the entire
+interval as soon as their offsets agree anywhere in it.
+The four edges may therefore be checked separately.
+
+In the first case take six clean positions. After discarding
+the first, five consecutive positions remain, containing a
+whole departing triple, say \([r,r+2]\). Lemma~\ref{lem:protected}
+places its three targets in \([r-1,r+3]\) on arrival. They
+must have three distinct distances in the arriving row.
+If the offsets differ, the arriving triples covering
+\([r,r+2]\) are either
+\[
+  [r-1,r+1],\ [r+2,r+4]
+       \qquad\text{or}\qquad
+  [r-2,r],\ [r+1,r+3].
+\]
+In either case these two triples contain all five possible
+arrival positions, a contradiction.
+
+In the second case suppose the offsets differ at the two
+specified positions. At one of them the two triple starts
+differ by exactly one. Indeed, offsets \(0,2\) or \(2,0\)
+at the first position become \(1,0\) or \(0,1\) at the second.
+For a departing triple \([r,r+2]\), the arriving triple
+therefore occupies \([r-1,r+1]\) or \([r+1,r+3]\).
+The two remaining positions in \([r-1,r+3]\) belong to a
+single adjacent class, since its size is at least two.
+The three positions on each side in the hypothesis ensure that
+the entire departing triple has the protection required in
+Lemma~\ref{lem:protected}, including its left neighbour.
+Again there are only two possible arrival classes.
+\end{proof}
+%
+\subsection{Fixed centres and the two directions of travel}
+
+In an aligned clean interval call the common middle position
+of a triple \emph{usable} if it is in the interval and is not
+its first position. We shall refer also to the target in that
+position as its centre.
+
+\begin{lemma}\label{lem:centres}
+Every usable centre is occupied by the same target in all five
+rows. Between two successive usable centres, the two intervening
+targets exchange positions on each edge. There are at most five
+usable centres, and every clean interval has length at most \(18\).
+\end{lemma}
+
+\begin{proof}
+Let \(j\) be a usable centre. On an intervening edge, positions
+\(j-1,j\) are clean. By Lemma~\ref{lem:protected}, the departing
+triple \(j-1,j,j+1\) stays in place in stage 1 and belongs to
+\(S\), even if \(j+1\) is outside the interval. In stage 2 the
+centre could move only by an isolated exchange with one of its
+two neighbours. Both are tied with it in the departing row,
+so neither pair is inverted. Stage 3 leaves \(j\) alone, and
+reversal of the arriving triple preserves the middle position.
+
+For successive usable centres \(j,j+3\), the target at \(j+1\)
+must leave the triple containing \(j\). Otherwise it would be
+tied with its fixed centre at both endpoints of the edge.
+It can move only to \(j+2\). The same argument sends the target
+at \(j+2\) to \(j+1\). On reversing the arriving classes, the
+former rightmost target becomes rightmost in the next triple,
+and the former leftmost target becomes leftmost in the preceding
+triple. In symbols, write \(L,X,R\) and \(L',X',R'\)
+for the two departing triples. The identities used here are
+\[
+ \begin{array}{c@{\qquad}ccc|ccc}
+  p_i^+      & L & X & R & L' & X' & R'\\
+  p_{i+1}^-  & * & X & L'& R  & X' & * \\
+  p_{i+1}^+  & L'& X & * & *  & X' & R
+ \end{array}
+\]
+where the asterisks stand for targets we need not follow.
+
+If there were six successive usable centres, take their triples
+in the outgoing order of row \(2\), and denote their left,
+middle and right targets by \(Y_k^-,X_k,Y_k^+\), respectively.
+The exchanges just proved, read forward and backward from row
+\(2\), give every equation in~\eqref{eq:six}. Every step used
+lies between two of the six chosen centres. The centres have
+strictly increasing positive distances in each row, contradicting
+Lemma~\ref{lem:six}. Finally, any nineteen clean positions
+would be aligned by Lemma~\ref{lem:alignment} and the last
+eighteen would contain six usable centres.
+\end{proof}
+
+\section{Counting positions in five consecutive rows}\label{sec:count}
+
+We now prove~\eqref{eq:goal}. The difference between an outer
+row (row \(0\) or \(4\)) and an inner row (row \(1,2\) or \(3\))
+is important. At an outer row a travelling target need only
+arrive or depart. This will let us use a pair in place of an
+end triple and assign a smaller cost to marks in the outer rows.
+
+\subsection{Reduction to intervals with only pairs and quadruples}
+
+A row mark is \emph{complete} if the entire original class is
+in \(\I_t\), and \emph{clipped} otherwise. Assign costs to the complete
+marks of size two and four according to the array
+\begin{equation}\label{eq:prices}
+ \begin{array}{c|cc}
+       &\text{size two}&\text{size four}\\ \hline
+  \text{outer row}&5&10\\
+  \text{inner row}&7&14
+ \end{array}
+\end{equation}
+Call all other marks \emph{special}. They include edge marks,
+singleton classes, classes of size at least five and all clipped
+row marks.
+
+Take the union of the marks and remove every connected component
+of that union that contains a special mark. Here adjacent integer
+intervals belong to the same component. Each remaining interval
+contains only complete marks of sizes two and four and is free
+of edge marks. Call it a \emph{pure interval}. Every mark lies
+wholly in a removed component or wholly in a pure interval.
+
+\begin{lemma}\label{lem:pure}
+The length of a pure interval is at most the sum of its costs
+in~\eqref{eq:prices} plus \(19\).
+\end{lemma}
+
+Before proving the lemma, note its consequence. A removed
+component can be covered by the lengths of its marks. Each
+pair of consecutive pure intervals is separated by a different
+removed component, hence by a different special mark internal
+to \(\I_t\). No clipped row mark can serve as this separator,
+since it touches an endpoint of \(\I_t\). It therefore suffices
+to give each group of five rows a single extra \(19\), pay the
+costs~\eqref{eq:prices}, and pay the other marks as follows.
+\begin{itemize}
+\item the intersection length alone for a clipped row mark,
+\item the length plus \(19\) for a complete special row mark
+or an edge mark.
+\end{itemize}
+This also covers the cases of no pure intervals or an empty
+\(\I_t\). Overlaps between marks can only decrease the length
+that needs covering.
+
+\subsection{Gaps and the intervals between them}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pure}]
+Work in a fixed pure interval. A \emph{gap} is a maximal clean
+subinterval. Call a gap long if it has length at least six.
+An internal gap of length four or five is impossible. In fact,
+the adjacent marks on each side contain at least two positions.
+The second and third positions of the gap therefore satisfy
+the second hypothesis of Lemma~\ref{lem:alignment}, so the
+whole gap is aligned. In one row the gap begins just after a
+marked class and in one row it ends just before a marked class.
+It must begin at a triple start and end at a triple end in
+every row, making its length a multiple of three.
+
+If there is no long gap, all internal gaps have length at most
+three and the two end gaps have length at most five each.
+With \(b\ge1\) marks, this gives at most \(3(b-1)+10\) clean
+positions. Each mark has cost at least its length plus three,
+so an extra seven suffices. With no marks the assertion is
+immediate in this case.
+
+Suppose there is a long gap. Retain all long gaps and also all
+gaps of length at least two between the first and last long
+gaps. Call these the \emph{selected gaps}. They are aligned by
+Lemma~\ref{lem:alignment}, since any intervening gap has at
+least three positions available on each side within the pure
+interval. The portions before the first and after the last
+selected gap will be called tails. Each nonempty tail with
+\(b\) marks contains at most \(5+3(b-1)\) clean positions.
+Its costs therefore suffice with two extra units.
+
+Consider a block between consecutive selected gaps. Its internal
+gaps have length at most one. In row \(i\), let \(w_i\) count
+the pairs plus twice the quadruples in this block. Set
+\[
+      w=\sum_{i=0}^4w_i,\qquad m=w_1+w_2+w_3,\qquad
+      P_0=5w+2m .
+\]
+Here \(P_0\) is the total cost of the block. Its length \(s\)
+includes the internal gaps. The preceding gap ends at a common
+triple end, and the following gap begins at a common triple
+start. Thus every row tiles the block by whole classes, giving
+\begin{equation}\label{eq:block}
+           s\equiv 2w_i\pmod3\quad(0\le i\le4),
+           \qquad s\le 2w+(w-1)=3w-1.
+\end{equation}
+The upper bound counts at most \(w\) marked intervals and at
+most \(w-1\) intervening single positions.
+
+If \(P_0-s<15\), then \(2w+2m+1\le P_0-s<15\), so \(w+m\le6\).
+The common residue of the \(w_i\) modulo three must be zero.
+A nonzero residue would force \(w\ge5\) and \(m\ge3\).
+Only \(w=3\) and \(w=6\) remain. If \(w=6\), then \(s\le17\)
+and \(3\mid s\), whence \(s\le15\) and \(P_0-s\ge15\).
+If \(w=3\), all marks are in a single row and occupy six
+positions. Now \(6\le s\le8\) and \(3\mid s\), so \(s=6\).
+In an inner row \(P_0=21\), again enough. The only possible
+exception is a block of length six with all marks in one
+outer row. It costs \(15\), which leaves \(9\) after paying
+for its own length.
+%
+\medskip
+\noindent\textit{The exceptional block.}
+Number its positions \(1,\ldots,6\) locally. Each of the other
+four rows consists there of triples \([1,3]\) and \([4,6]\).
+Consider the edge between the exceptional outer row and its
+neighbour. On this block stages 1 and 3 touch no position,
+and stage 2 can make only isolated adjacent exchanges. Any
+exchange inside the block must occur at a cut that is a class
+boundary in both rows. Indeed, if the two departing
+targets are tied, the outgoing order has already put them in
+the order of their distances at the next row. If the arriving
+targets are tied, their incoming order preserves their order
+in the departing row.
+
+None of the partitions \(2+2+2,\ 2+4,\ 4+2\) has a boundary
+at the sole internal boundary \(3\) of the normal row.
+Consequently positions \(2,3,4,5\) are fixed on this edge.
+In the case \(2+4\), positions \(4,5\) would be tied in both
+rows. For \(4+2\) the same would hold for \(2,3\).
+Only three consecutive pairs are possible.
+
+\begin{table}[htbp]
+\centering
+\caption{Adding one class to a selected gap using a neighbouring
+exceptional block. The indices are local to the block.}
+\label{tab:extension}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Block & Regular triple & Outer pair & Centre & At seam\\
+\midrule
+Left of gap  & \(4,5,6\) & \(5,6\) & \(5\) & \(6\)\\
+Right of gap & \(1,2,3\) & \(1,2\) & \(2\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:extension} describes how to extend the run of
+usable centres in an adjacent selected gap. Use the outgoing
+order at row \(0\) and the incoming order at row \(4\).
+The proposed centre is fixed across the exceptional edge by the
+preceding paragraph. Across the other three edges it is the
+middle of a full triple in both rows, and is fixed for the
+same reason as in Lemma~\ref{lem:centres}. In particular it
+is never necessary to reverse an exceptional pair and then
+treat one of its members as a middle member.
+
+The gap has a complete triple next to the seam whenever we use
+this extension. Its centre is fixed. The target in that triple
+next to the seam must leave the triple on each edge, since it
+cannot remain tied with the centre. It can move by at most one
+position, so it must exchange with the position across the seam.
+Both positions are inside the pure interval. On the normal
+rows, reversal then gives exactly the two directions of travel
+of Lemma~\ref{lem:centres}. At the exceptional end row the
+position at the seam belongs to the same pair as the centre.
+Only this one side of the end class is needed in~\eqref{eq:six}.
+
+More explicitly, whenever six centres are obtained, use the
+six full triples in row \(2\) to define the eighteen targets.
+Trace a side target from row \(2\) towards row \(0\) or
+row \(4\) for as long as its class index is in \([1,6]\).
+Every step crosses a seam between two chosen classes, either
+inside the gap or at the added end. At an exceptional outer
+row the trace stops. The unused member of a putative full
+triple on its far side is never required. This proves all
+the equalities in~\eqref{eq:six}, and the six centre distances
+remain positive and strictly ordered in each row.
+
+\medskip
+\noindent\textit{Accounting for the two ends simultaneously.}
+Let a selected gap have length \(\lambda\) and \(k\) usable
+centres. Let \(a,b\in\{0,1\}\) indicate whether it has a mark
+immediately to its left and right, respectively, within the
+pure interval. Let \(e\) count adjacent exceptional blocks
+between selected gaps, so \(0\le e\le a+b\). We claim that
+\begin{equation}\label{eq:gap-count}
+       \lambda-3k\le 2(1-a)+(1-b),\qquad k+e\le5 .
+\end{equation}
+For the first inequality, a mark on the left forces the gap
+to begin at a common triple start. A mark on the right forces
+it to end at a common triple end. With both marks, \(k=\lambda/3\).
+With just the left mark \(k=\floor{(\lambda+1)/3}\), and with
+just the right mark \(k=\floor{\lambda/3}\), since a centre at
+the first position is discarded. With neither mark there are
+at least \(\floor{(\lambda-1)/3}\) usable centres.
+
+For the second inequality we already know \(k\le5\). If \(k=5\)
+and \(e\ge1\), extend at one end by Table~\ref{tab:extension}.
+If \(k=4\) and \(e=2\), the gap consists of exactly four whole
+triples. Extend at both ends at once. The two seam exchanges use
+disjoint positions, and each exceptional row is an outer row,
+even if both exceptions occur in the same row. In either case
+the six centres give the forbidden pattern of Lemma~\ref{lem:six}.
+This proves~\eqref{eq:gap-count}.
+
+Let \(d\ge1\) be the number of selected gaps and \(b_0\) the number
+of exceptional blocks. Each such block is incident with two
+selected gaps. It uses its first pair on one side and its last
+pair on the other. Consequently
+\[
+    \sum k\le5d-2b_0,\qquad
+    \sum_{\text{blocks}}s
+       \le\sum_{\text{blocks}}P_0-15(d-1)+6b_0 .
+\]
+The term \(6b_0\) cancels when we add \(3\sum k\).
+Only the two ends remain to be counted. At the left end either
+there is a nonempty tail, requiring two extra units, or the
+first inequality in~\eqref{eq:gap-count} allows two extra
+positions. At the right end the corresponding allowances are
+two or one. The total additional cost is at most \(15+2+2=19\),
+also when \(d=1\).
+\end{proof}
+
+\subsection{Summing around the polygon}
+
+\begin{proposition}\label{prop:width}
+The width inequality~\eqref{eq:goal} holds for every
+\(1/3\le t\le1/2\).
+\end{proposition}
+
+\begin{proof}
+Sum the bound following Lemma~\ref{lem:pure} over the \(n\)
+groups of five consecutive rows, including groups through the
+end of the cyclic order. Each row occurs twice as an outer row
+and three times as an inner row. Each edge occurs four times.
+
+A complete class of size two costs \(2\cdot5+3\cdot7=31\) over its five
+occurrences, or \(31/2\) per position. A clipped pair costs
+only its intersection length at each occurrence. A singleton
+costs at most \(5\cdot20=100\) in total. Thus the classes of
+sizes one and two cost at most
+\[
+                         \frac{31}{2}C_t+\frac{169}{2}U .
+\]
+
+We charge classes of size at least four to \(w_R\).
+First suppose that the entire class is after cut \(J\).
+It has \(m-3\) internal cuts with at least two members on
+each side, each contributing at least one to \(w_R\).
+A complete quadruple costs \(2\cdot10+3\cdot14=62\), and
+a clipped one costs less. For \(m\ge5\) we have
+\[
+                      5(m+19)\le 62(m-3).
+\]
+In the limiting case \(m=5\) this reads \(120\le124\).
+The comparison uses all five occurrences of the same class.
+
+If the class straddles cut \(J\), let \(b\) members lie to its
+right. A nonempty intersection with \(\I_t\) has length at
+most \(b-2\), by~\eqref{eq:interval}. The class is clipped, and
+cuts \(J+1,\ldots,J+b-2\) each have at least two members of it
+on both sides. These cuts suffice to pay for the five copies
+of the intersection. All cuts used for different classes in
+a given row are disjoint. The total cost for these larger
+classes is therefore at most \(62w_R\).
+
+By Lemma~\ref{lem:edge-marks} the total edge cost is at most
+\(4\cdot23X_h\le46n^2 L\). Adding the allowance of \(19\) for
+each group gives
+\[
+ n|\I_t|\le
+      \frac{31}{2}C_t+\frac{169}{2}U+62w_R+46n^2L+19n .
+\]
+Finally apply~\eqref{eq:interval} and Lemma~\ref{lem:high},
+and divide by \(n^2\). This is~\eqref{eq:goal}.
+\end{proof}
+%
+\section{The geometric obstruction}\label{sec:geometry}
+
+We prove Lemma~\ref{lem:six}. Assume the eighteen targets exist.
+All notation in this section is local to the proof. We first
+show that the five sequences \(g_i\) have proportional third
+differences of a particular form. On each edge the way two classes intersect
+across the edge forces a strict inequality at the neighbouring
+viewpoints. After normalization,
+the squared distances come from a three-dimensional linear
+space. We will use the fact that the lifts of the actual targets
+in this space lie on a paraboloid.
+
+\subsection{A strict inequality from four points}
+
+Write \(S\) for the forward shift in \(k\), applied only where
+the indicated samples exist, and put
+\[
+          \diff=(S-1)^2(S+1)=S^3-S^2-S+1 .
+\]
+We claim that
+\begin{equation}\label{eq:strict}
+         \diff g_i(k)>0\qquad(0\le i\le4,\quad 1\le k\le3).
+\end{equation}
+Equivalently, each consecutive increment of \(g_i\) is strictly
+larger than the increment two steps earlier whenever both exist.
+
+Fix \(0\le i\le3\) and \(2\le j\le4\). For the edge from
+\(p_i\) to \(p_{i+1}\), take
+\(Y=Y^-_{j+i-1}\) and \(Z=Y^+_{j-i+2}\).
+All subscripts are between \(1\) and \(6\).
+The indices of the squared distances of four targets are
+\[
+ \begin{array}{c|cccc}
+       &X_j&X_{j+1}&Y&Z\\ \hline
+  p_i     &j&j+1&j+1&j\\
+  p_{i+1} &j&j+1&j&j+1 .
+ \end{array}
+\]
+Place \(p_i=(0,0)\) and \(p_{i+1}=(l,0)\), where \(l>0\).
+All four targets lie strictly above the horizontal axis.
+For a target \(A\), twice \(l\) times its horizontal coordinate
+is \(|p_i-A|^2-|p_{i+1}-A|^2+l^2\).
+Thus \(Y\) has the largest horizontal coordinate and \(Z\)
+the smallest, both strictly, and
+\[
+                    E_0=Y+Z-X_j-X_{j+1}
+\]
+is vertical. Among points tied at either endpoint of the
+edge, the one farther to the right comes first on the
+counterclockwise arc from \(p_{i+1}\) to \(p_i\). This follows
+from the order of the rays at that endpoint and the strict
+decrease of cosine on \([0,\pi]\). Comparing the tied pairs
+places \(Y\) before both \(X\)'s and \(Z\) after both.
+Each \(X\) lies strictly to the right of the directed line
+from \(Y\) to \(Z\). Consequently
+\(\det(Z-Y,E_0)>0\), so the vertical coordinate of \(E_0\)
+is negative. For every other viewpoint \(p\) we obtain
+\begin{align*}
+ &|p-Y|^2+|p-Z|^2-|p-X_j|^2-|p-X_{j+1}|^2\\
+ &\hspace{35mm}=-2(p-p_i)\cdot E_0>0 .
+\end{align*}
+At \(p_{i+2}\), when present, the two side indices are
+\(j-1,j+2\), and at \(p_{i-1}\) they are \(j+2,j-1\).
+All these indices are in range. The left side at either such row is
+precisely \(\diff g_{i+2}(j-1)\) or \(\diff g_{i-1}(j-1)\).
+Sliding the edge through the four choices covers every row,
+proving~\eqref{eq:strict}.
+
+\subsection{Two affine relations}
+
+For \(a=0,1\), take a nonzero affine dependence
+\(\sum_{j=0}^3\lambda_j(1,p_{a+j})=0\).
+The coefficients depend on \(a\) and are all nonzero, since
+no three vertices are collinear. For any point \(X\),
+\[
+ \sum_{j=0}^3\lambda_j
+        \bigl(|p_{a+j}-X|^2-|p_{a+j}|^2\bigr)=0 .
+\]
+Set \(w_j(k)=\lambda_j(g_{a+j}(k)-|p_{a+j}|^2)\).
+Using the centres and the side targets in~\eqref{eq:six} gives
+\begin{align}
+     \sum_{j=0}^3 w_j(k)&=0 &&(1\le k\le6),\label{eq:straight}\\
+     \sum_{j=0}^3 w_j(k+j)&=\sum_{j=0}^3 w_j(k+3-j)=0
+                         &&(1\le k\le3).\label{eq:shifts}
+\end{align}
+The two shifted sums come from \(Y^+_{k-a+2}\) and
+\(Y^-_{k+a+1}\), respectively.
+
+Add the two shifted expressions and subtract \(S+S^2\) applied
+to~\eqref{eq:straight}. This gives \(\diff(w_0+w_3)=0\), and
+hence also \(\diff(w_1+w_2)=0\). The two four-row blocks link
+the pairs of rows
+\[
+                    (0,3),\quad(1,2),\quad(1,4),\quad(2,3).
+\]
+They form a connected graph. By~\eqref{eq:strict}, the
+three-term sequences \(\diff g_i\) are therefore positive
+multiples of one another. In particular, with
+\(c_i=\diff g_i(2)>0\), we have
+\begin{equation}\label{eq:normalize}
+            \diff g_i(k)=c_i h(k),\qquad h(2)=1,\quad h(k)>0 .
+\end{equation}
+The coefficient vector \((\lambda_jc_{a+j})_{j=0}^3\) is
+proportional to \((-1,t_a,-t_a,1)\).
+
+To see that \(t_a\) is common to the two blocks, subtract
+\eqref{eq:straight} from the first shifted equation
+in~\eqref{eq:shifts} and apply \(S^2-1\) at \(k=1\).
+For \(j\ge1\) use
+\[
+        (S^j-1)(S^2-1)=\diff(1+S+\cdots+S^{j-1}).
+\]
+The \(j=0\) term vanishes. Dividing by the common factor of
+the coefficients gives
+\[
+             h(1)-(t_a-1)h(2)+h(3)=0 .
+\]
+Thus both blocks have \(t_a=t=1+h(1)+h(3)>1\).
+Write
+\begin{equation}\label{eq:qpoly}
+ q=(-1,t,-t,1),\qquad
+ Q(S)=\sum_{j=0}^3q_jS^j=(S-1)\bigl(S^2-(t-1)S+1\bigr).
+\end{equation}
+All operations to this point use only the six original samples.
+
+\subsection{The lift and the common sequence}
+
+For \(U=(U',U_3)\in\R^2\times\R\) define a linear map by
+\[
+             \Phi(U)_i=\frac{U_3-2p_i\cdot U'}{c_i},
+                       \qquad 0\le i\le4 .
+\]
+For \(X\in\R^2\) let \(\lift X=(X,|X|^2)\). The five coordinates
+of \(\Phi(\lift X)\) are the squared distances with the constant
+\(|p_i|^2\) subtracted in row \(i\), divided by \(c_i\).
+Any three coordinates determine \(U\), since the three
+corresponding points \(p_i\) are affinely independent.
+By the two affine dependences, the image of \(\Phi\) is precisely
+\[
+ \mathcal E=\left\{y\in\R^5:
+      \sum_{j=0}^3q_j y_{a+j}=0\quad (a=0,1)\right\}.
+\]
+Indeed the two equations are independent and the image has
+dimension three. The constant vector with all entries \(1\)
+belongs to \(\mathcal E\).
+
+Set \(z=k-7/2\), \(\chi(k)=(-1)^k\), and
+\(f_i(k)=\Phi(\lift X_k)_i\). By~\eqref{eq:normalize},
+\(\diff f_i=h\) for every \(i\). Thus we may write
+\begin{equation}\label{eq:decomp}
+      f_i(k)=A_i+B_i z+D_i\chi(k)+\psi(k),
+           \qquad \diff\psi=h,\qquad A,B,D\in\mathcal E .
+\end{equation}
+For instance, take \(\psi=f_2\) initially. Each difference
+\(f_i-f_2\) lies in the kernel of \(\diff\) on six samples,
+spanned by \(1,z,\chi\). Since these three sequences are
+independent and \(f(k)-\psi(k)\mathbf{1}\in\mathcal E\),
+the three coefficient vectors lie in \(\mathcal E\).
+%
+In the first shifted equation of~\eqref{eq:shifts}, the terms
+constant in the row shift cancel by membership in \(\mathcal E\).
+For each \(a=0,1\) the result is
+\begin{equation}\label{eq:compare}
+      Q(S)\psi(k)+\sum_{j=0}^3 j q_j B_{a+j}
+           +\chi(k)\sum_{j=0}^3(-1)^j q_jD_{a+j}=0
+                \qquad (1\le k\le3).
+\end{equation}
+Subtract the two equations. The constant and alternating terms
+vanish separately. To evaluate them, use, for \(y\in\mathcal E\),
+\[
+          y_0=ty_1-ty_2+y_3,\qquad y_4=y_1-ty_2+ty_3 .
+\]
+The two differences are
+\[
+          (t-3)(B_1-B_3)=0,\qquad -2(t-1)(D_1-D_3)=0.
+\]
+Since \(t>1\), \(D_1=D_3\). Moving a common linear and a common
+alternating term from the row coefficients into \(\psi\), we
+can and do arrange
+\begin{equation}\label{eq:choice}
+          B_1+B_3=0,\qquad D_1=D_3=0,\qquad
+          Q(S)\psi=2tB_2 .
+\end{equation}
+The last equality follows from~\eqref{eq:compare}, since
+\((t-3)B_1=0\). This leaves two cases. In particular, no division
+by \(t-3\) has been made.
+
+\subsection{Case 1. The two adjacent linear coefficients vanish}
+
+Suppose \(B_1=B_3=0\). Use just the coordinates \(1,2,3\) of
+\(\Phi\), and denote the inverse of this three-coordinate map
+by \(L_*\). Let
+\[
+               \mathcal S=\{(x,y,x): x,y\in\R\}.
+\]
+All differences of the three-coordinate vectors for the centres
+belong to \(\mathcal S\), by~\eqref{eq:decomp} and~\eqref{eq:choice}.
+The planar map \(v\mapsto (L_*v)'\) is injective on
+\(\mathcal S\). Otherwise the six centres would lie on a line.
+Also \(B_2\ne0\), since if \(B_2=0\) the three centres with
+even indices would lie on a line.
+
+For \(k=2,3,4,5\), all three coordinates of both lifted side
+points are available. In the coordinates \(1,2,3\) the
+difference of their lifts is represented by
+\[
+              \bigl(\psi(k+1)-\psi(k-1)\bigr)(-1,0,1).
+\]
+Here \(B_1,B_3,D_1,D_3\) are all zero. Since the points are
+distinct, the scalar factor is nonzero and the direction
+\(V=L_*(-1,0,1)\) has \(V'\ne0\).
+Put \(M_k=(\lift Y_k^++\lift Y_k^-)/2\).
+Taking the difference of the two squared norms gives
+\begin{equation}\label{eq:midplane}
+                         2V'\cdot M_k'=V_3 .
+\end{equation}
+
+From the factorization in~\eqref{eq:qpoly} and the last
+identity in~\eqref{eq:choice}, consecutive differences of
+\(\psi(k-1)-(t-1)\psi(k)+\psi(k+1)\) equal \(2tB_2\).
+Hence for a constant \(b_0\),
+\[
+ \frac{\psi(k-1)+\psi(k+1)}{2}
+       =\frac{t-1}{2}\psi(k)+tB_2 z+b_0 \qquad(2\le k\le5).
+\]
+In the three coordinates for \(M_k\), the outer entries are
+this average plus their respective constants \(A_1,A_3\).
+The middle entry is \(A_2+B_2z+D_2\chi(k)+\psi(k)\).
+Thus the coefficient vectors of \(z\) and \(\psi(k)\) lie in
+\(\mathcal S\). In the \((x,y)\) coordinates of that space
+they are
+\[
+             (tB_2,B_2),\qquad ((t-1)/2,1).
+\]
+They are independent since their determinant is
+\((t+1)B_2/2\ne0\). The four sequences \(1,z,\chi,\psi\) on
+the four positions \(2,\ldots,5\) are independent as well.
+Indeed \(\diff\) at \(k=2\) kills the first three and gives
+\(h(2)=1\) on the fourth. Equation~\eqref{eq:midplane} now
+forces the planar images of both coefficient vectors to be
+perpendicular to \(V'\). This contradicts injectivity on
+\(\mathcal S\).
+
+\subsection{Case 2. A triple root}
+
+Suppose \(B_1\ne0\). Then \(t=3\) and \(Q(S)=(S-1)^3\).
+The elements of \(\mathcal E\) are the values of polynomials
+of degree at most two at \(r_i=i-2\).
+By~\eqref{eq:choice}, for some \(a,\beta,\eta\) we have
+\[
+        B_i=a(1-r_i^2)+\beta r_i,\qquad
+        D_i=\eta(r_i^2-1),\qquad a=B_2.
+\]
+The third forward differences of \(\psi\) all equal \(6a\).
+On the six samples, therefore,
+\[
+          \psi(k)=az^3+bz^2+\lambda z+\nu,\qquad 4b=1 ,
+\]
+where \(4b=\diff\psi(2)\) follows from \(z=k-7/2\).
+In particular \(b\ne0\).
+
+Let \(F_0,F_1,F_2\) be the inverse images under \(\Phi\) of
+the vectors with entries \(1,r_i,r_i^2\), respectively.
+Set \(\alpha=a+\lambda\). For a fixed vector \(U_0\),
+\eqref{eq:decomp} gives the centre lift
+\begin{equation}\label{eq:cubic}
+ U=\lift X_k=U_0+(\alpha F_0+\beta F_1-aF_2)z
+          +(az^3+bz^2)F_0+\eta(F_2-F_0)\chi(k).
+\end{equation}
+We claim that the side lifts are \(M+V\) and \(M-V\), where
+\begin{equation}\label{eq:sides}
+ \begin{aligned}
+ M&=U+(b+3az)F_2,\\
+ V&=(\alpha+2bz+3az^2)F_1+\beta F_2 .
+ \end{aligned}
+\end{equation}
+Indeed, for a legal subscript \(k\pm r_i\), substitute
+\(z\pm r_i\) in~\eqref{eq:decomp}. The cubic terms in \(r_i\)
+from \(B_i(\pm r_i)\) and \(a(z\pm r_i)^3\) cancel.
+The alternating term is unchanged, since \(D_i=0\) for odd
+\(r_i\), and an even shift preserves its sign. Thus
+\[
+ f_i(k\pm r_i)-f_i(k)=(b+3az)r_i^2
+          \ \pm\bigl((\alpha+2bz+3az^2)r_i+\beta r_i^2\bigr).
+\]
+This is exactly the change in the \(i\)-th coordinate prescribed
+by~\eqref{eq:sides}. Even at \(k=1\) or \(6\), each sign has
+at least three legal rows, which determine the lift uniquely.
+In particular \(\lift Y_k^\pm=M\pm V\) for all six \(k\).
+
+For any vector \(A\in\R^3\) put \(N(A)=A_3-|A'|^2\).
+Use \(N(U)=N(M+V)=N(M-V)=0\). Averaging the latter two
+equations and subtracting the first gives
+\begin{align}
+ 0&=(b+3az)\bigl((F_2)_3-2F_2'\cdot U'\bigr)
+           -(b+3az)^2|F_2'|^2-|V'|^2 \notag\\
+  &=P_4(z)+d(b+3az)\chi(k),\label{eq:parity}
+\end{align}
+where \(P_4\) is a polynomial of degree at most four and
+\(d=-2\eta F_2'\cdot(F_2'-F_0')\). At \(z=1/2,3/2,5/2\)
+the signs \(\chi(k)\) are \(+,-,+\), and at the opposite
+arguments they are reversed. Subtract the equation at \(-z\)
+from that at \(z\) and divide by \(2z\). The polynomial part
+is affine in \(z^2\), while the other part takes values
+\(db(2,-2/3,2/5)\). Weight the three equations by \(2,-3,1\).
+The affine part vanishes and the result is \(32db/5=0\).
+Therefore \(d=0\), and \(P_4\) vanishes identically since it
+has six distinct roots.
+%
+If \(\eta\ne0\), then \(F_2'\cdot F_0'=|F_2'|^2\). For
+\(a\ne0\), the coefficient of \(z^4\) in~\eqref{eq:parity}
+is
+\[
+                -a^2\bigl(6|F_2'|^2+9|F_1'|^2\bigr).
+\]
+For \(a=0\), the coefficient of \(z^2\) is
+\[
+                -b^2\bigl(2|F_2'|^2+4|F_1'|^2\bigr).
+\]
+Both alternatives force \(F_1,F_2\) to be vertical, contrary
+to their linear independence.
+
+Finally let \(\eta=0\). If \(F_0'=0\), the six projected
+centres in~\eqref{eq:cubic} are collinear. Hence \(F_0'\ne0\).
+Now \(N(U)\) is a polynomial in \(z\) with the six prescribed
+zeros. If \(a=0\), it has degree four with leading coefficient
+\(-b^2|F_0'|^2\), which is impossible. If \(a\ne0\), it has
+degree six and its coefficient of \(z^5\) is
+\(-2ab|F_0'|^2\ne0\). But a polynomial of degree six with
+roots \(\pm1/2,\pm3/2,\pm5/2\) is even. This final
+contradiction proves Lemma~\ref{lem:six}.\hfill\(\square\)
+
+\section{The coefficient and the finite terms}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The first bound in the maximum follows from
+Corollary~\ref{cor:integer}. Suppose first that \(n\ge6\).
+On \([1/3,1/2]\) the weight \(t^{-2}\) has integral one and
+\(\int_{1/3}^{1/2}(1-2t)t^{-2}\,dt=1-2\log(3/2)=\delta\).
+Proposition~\ref{prop:width} therefore gives
+\begin{equation}\label{eq:integrated}
+        \delta\le\frac{93}{2}H+\frac{169}{2}u
+                      +62v+46L+\frac{21}{n}.
+\end{equation}
+Use this lower bound for \(H\) in~\eqref{eq:identity}.
+The coefficient of \(v\) cancels, as \(124/93=4/3\).
+Those of \(u\) and \(L\) become \(17/93\) and \(1/93\),
+respectively. Since \(16\cdot93/2=744\), the result is
+\begin{equation}\label{eq:refined}
+ \frac{T}{n}\ge
+   Cn-\frac{517}{744}+\frac{I_n}{48}
+     +\frac{n}{16}\left(\frac{17}{93}u+\frac{L}{93}+g\right).
+\end{equation}
+
+To estimate \(I_n\), use the continuous periodic function
+\(p(x)=\{x\}(1-\{x\})/2\). Away from the integers it satisfies
+\(p'(x)=1/2-\{x\}\). Integration by parts on each subinterval
+between successive breakpoints gives, for \(0<a<b\),
+\[
+ \int_a^b(1-\{nt\})\wt
+    =\frac12\left(\frac1a-\frac1b\right)
+       +\frac1n\left[\frac{p(nt)}{t^2}\right]_a^b
+       +\frac2n\int_a^b\frac{p(nt)}{t^3}\,dt .
+\]
+The last term is nonnegative. Applying the formula
+to~\eqref{eq:rounding} gives
+\begin{equation}\label{eq:In}
+ I_n\ge\frac52+\frac{8p(n/2)-9p(n/3)-36p(n/6)}n
+           \ge\frac52-\frac5n .
+\end{equation}
+The six values of the numerator, in order of the residues of
+\(n\) modulo \(6\) starting at zero, are
+\(0,-5/2,-5,-7/2,-5,-5/2\).
+Since \(517/744-5/96=1913/2976\),
+\eqref{eq:refined} implies the second bound in the maximum.
+
+For completeness, we give rational bounds for the logarithms.
+Rewrite~\eqref{eq:constants} as
+\[
+           C=\frac{1151}{2976}+\frac{\log(4/3)}{48}
+                          +\frac{89\log(3/2)}{1488}.
+\]
+For \(s>1\) and a positive integer \(m\), the geometric series
+integrated from \(0\) to \(1/s\) gives
+\begin{align*}
+ A_m(s)&=2\sum_{j=0}^{m-1}\frac{1}{(2j+1)s^{2j+1}},\\
+ 0&<\log\frac{s+1}{s-1}-A_m(s)
+       <\frac{2}{(2m+1)s^{2m+1}(1-s^{-2})}.
+\end{align*}
+Taking \(s=7,5\), respectively, already gives at \(m=3\)
+\[
+ C-\frac{417}{1000}>
+ \frac{1151}{2976}+\frac{A_3(7)}{48}+
+ \frac{89A_3(5)}{1488}-\frac{417}{1000}
+ =\frac{12907751}{2344576500000}>0 .
+\]
+At \(m=17\) the same bounds yield
+\[
+          0.41700573848631171958<C<0.41700573848631171959 .
+\]
+
+For \(n\ge24\), inequality~\eqref{eq:In} implies
+\(I_n>16/7\), and \(517/744-1/21<13/20\).
+For \(3\le n\le23\) the first bound in~\eqref{eq:main}
+is at least \(2n/5-1/5\). This exceeds \(Cn-13/20\)
+since \(C<0.418\) and \(0.018\cdot23<13/20-1/5\).
+For \(3\le n\le5\) the same elementary bound also exceeds
+\(Cn-1913/2976-5/(48n)\). This proves~\eqref{eq:main}
+for every \(n\ge3\).
+
+Finally,
+\[
+        \left(C-\frac{417}{1000}\right)n
+                          -\frac{1913}{2976}-\frac{5}{48n}
+\]
+is strictly increasing for \(n>0\). Substitution of the lower
+decimal bound for \(C\) gives a value greater than
+\(0.00000368\) at \(n=112018\). This proves the last assertion.
+\end{proof}
+%
+\section*{Statements and Declarations}
+
+\noindent\textbf{Funding.}
+This work received no external funding.
+
+\medskip
+\noindent\textbf{Competing interests.}
+The author has no financial or non-financial interests relevant
+to this work to declare.
+
+\medskip
+\noindent\textbf{Use of generative AI.}
+OpenAI Codex assisted in developing and checking the mathematical
+arguments, including the count of exceptions in five rows and
+the proof of the six-class lemma. It also assisted in checking
+the numerical bounds and in drafting and revising the English
+manuscript.
+
+\medskip
+\noindent\textbf{Data and code availability.}
+The proof uses no external data. Selected algebraic identities
+and numerical bounds were cross-checked using SymPy and exact
+rational arithmetic in Python. The derivations and error bounds
+are given in the text and can be verified without software.
+
+\begin{thebibliography}{9}
+
+\bibitem{Dumitrescu}
+Dumitrescu, A.
+On distinct distances from a vertex of a convex polygon.
+\emph{Discrete Comput. Geom.} \textbf{36}, 503--509 (2006).
+\doiurl{10.1007/s00454-006-1262-y}
+
+\bibitem{Erdos}
+Erd\H{o}s, P.
+On sets of distances of \(n\) points.
+\emph{Amer. Math. Monthly} \textbf{53}, 248--250 (1946).
+\doiurl{10.1080/00029890.1946.11991674}
+
+\bibitem{Postscript}
+Erd\H{o}s, P., Fishburn, P.
+A postscript on distances in convex \(n\)-gons.
+\emph{Discrete Comput. Geom.} \textbf{11}, 111--117 (1994).
+\doiurl{10.1007/BF02573998}
+
+\bibitem{Fishburn}
+Fishburn, P.
+Distances in convex polygons.
+In Graham, R.L., Ne\v{s}et\v{r}il, J., Butler, S. (eds.),
+\emph{The Mathematics of Paul Erd\H{o}s I}, 2nd edn.,
+pp.~483--492. Springer, New York (2013).
+\doiurl{10.1007/978-1-4614-7258-2_30}
+
+\bibitem{Moser}
+Moser, L.
+On the different distances determined by \(n\) points.
+\emph{Amer. Math. Monthly} \textbf{59}, 85--91 (1952).
+\doiurl{10.1080/00029890.1952.11988075}
+
+\bibitem{NPPZ}
+Nivasch, G., Pach, J., Pinchasi, R., Zerbib, S.
+The number of distinct distances from a vertex of a convex polygon.
+\emph{J. Comput. Geom.} \textbf{4}(1), 1--12 (2013).
+\doiurl{10.20382/jocg.v4i1a1}
+
+\end{thebibliography}
+\end{document}
